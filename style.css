@@ -49,6 +49,13 @@ html.theme-green { --bg: #000; --ink: #fff; }   /* homepage: black page, white t
 #scene [fill="#FF56C1"], #scene-mobile [fill="#FF56C1"] { fill: #FF5CE4; }
 #scene [fill="#FF9EDC"], #scene-mobile [fill="#FF9EDC"] { fill: #FFA3EF; }
 #scene [fill="#D91A92"], #scene-mobile [fill="#D91A92"] { fill: #D600B6; }
+/* Homepage mini stars (home-extras.js): a fixed canvas behind everything + a few twinkling. */
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.star-twinkle { position: fixed; z-index: 0; pointer-events: none; width: 2px; height: 2px; background: #fff;
+  animation: twinkle var(--d) ease-in-out var(--delay) infinite; opacity: .15; }
+@keyframes twinkle { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .star-twinkle { animation: none; opacity: .6; } }
+html.theme-green #hero, html.theme-green #site-footer { position: relative; z-index: 1; }
 html.theme-dark { --bg: #1E1E1E; --ink: #ffffff; --line: #4d4d4d; }
 
 html, body { background: var(--bg); color: var(--ink); }
