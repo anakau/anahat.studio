@@ -4,8 +4,8 @@
 // Practice/About/Archive — not the homepage (full-viewport hero, nothing
 // to scroll past) and not project.html (logo stays static size there).
 // Runs on mobile too: full size is computed to match style.css's own
-// rules at each breakpoint (desktop: fixed 90px height; mobile:
-// min(130px, 68vw) width) rather than measured from the DOM, so it stays
+// rules at each breakpoint (desktop: fixed 45px height; mobile:
+// min(65px, 34vw) width) rather than measured from the DOM, so it stays
 // correct even mid-scroll when an inline style is already overriding the
 // logo's natural size.
 (function () {
@@ -19,9 +19,9 @@
 
   function fullWidth() {
     if (window.innerWidth <= MOBILE_BREAKPOINT) {
-      return Math.min(130, window.innerWidth * 0.68);
+      return Math.min(65, window.innerWidth * 0.34);
     }
-    return 90 * ASPECT;
+    return 45 * ASPECT;
   }
 
   let navWidth = nav.getBoundingClientRect().width;
@@ -34,7 +34,7 @@
   let ticking = false;
   function update() {
     const t = Math.max(0, Math.min(1, window.scrollY / SHRINK_DISTANCE));
-    const width = full + (navWidth - full) * t;
+    const width = full + (Math.min(navWidth, full) - full) * t;   // only ever shrinks (the half-size logo can be narrower than the nav)
     logo.style.width = width + 'px';
     logo.style.height = (width / ASPECT) + 'px';
     ticking = false;
