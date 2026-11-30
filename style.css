@@ -42,9 +42,8 @@
 /* Per-page theme: homepage dark green/electric green, work page dark purple/bright purple. */
 html.theme-purple { --bg: #241132; --ink: #C77DFF; }
 html.theme-green { --bg: #000; --ink: #fff; }   /* homepage: black page, white type */
-/* Homepage lilies (the black version): white stems, bright magenta flowers nudged pink (#FF00D9);
+/* Homepage lilies (the black version): original green stems, bright magenta flowers nudged pink (#FF00D9);
    lighter/darker lilies keep their relative tone so overlapping flowers still separate. */
-#scene path[id^="stemPath"], #scene-mobile path[id^="stemPath"] { stroke: #fff; }
 #scene [fill="#FF1EAC"], #scene-mobile [fill="#FF1EAC"] { fill: #FF00D9; }
 #scene [fill="#FF56C1"], #scene-mobile [fill="#FF56C1"] { fill: #FF5CE4; }
 #scene [fill="#FF9EDC"], #scene-mobile [fill="#FF9EDC"] { fill: #FFA3EF; }
