@@ -55,6 +55,9 @@ html.theme-green { --bg: #000; --ink: #fff; }   /* homepage: black page, white t
 @keyframes twinkle { 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .star-twinkle { animation: none; opacity: .6; } }
 html.theme-green #hero, html.theme-green #site-footer { position: relative; z-index: 1; }
+/* Homepage logo at half size (desktop 90px → 45px tall; phone min(130px, 68vw) → min(65px, 34vw) wide). */
+html.theme-green .logo-mark { height: 45px; }
+@media (max-width: 860px) { html.theme-green .logo-mark { height: auto; width: min(65px, 34vw); } }
 html.theme-dark { --bg: #1E1E1E; --ink: #ffffff; --line: #4d4d4d; }
 
 html, body { background: var(--bg); color: var(--ink); }
